@@ -1,0 +1,44 @@
+services:
+  # Scheduler Manager Service
+  scheduler:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: smart-shelf-scheduler
+    environment:
+      - ENVIRONMENT=production
+      - EDGE_BASE_URL=http://127.0.0.1:8001
+      - AI_BASE_URL=http://127.0.0.1:8080
+      - HOST=0.0.0.0
+      - PORT=8000
+      - LOG_LEVEL=info
+      # State Machine Configuration
+      - REFERENCE_DISTANCE_MM=1000.0
+      - STATE_A_THRESHOLD=0.90
+      - STATE_B_THRESHOLD=0.50
+      - STATE_B_DEBOUNCE_SECONDS=1.5
+      - RELEASE_THRESHOLD=0.90
+      - RELEASE_DEBOUNCE_SECONDS=3.0
+      # Polling Configuration
+      - POLLING_INTERVAL_SECONDS=1.0
+      - POLLING_TIME_RANGE_MS=1000
+      - SLIDING_WINDOW_SIZE=10
+      # Stock Check Configuration
+      - STOCK_CHECK_INTERVAL_MINUTES=5
+      # Edge Configuration
+      - EDGE_READ_INTERVAL=0.33
+      - EDGE_MAX_HISTORY=1000
+      - EDGE_TIMEOUT=5.0
+      # AI Configuration
+      - AI_TIMEOUT=30.0
+    network_mode: host
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:8000/api/v1/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  scheduler-logs:
