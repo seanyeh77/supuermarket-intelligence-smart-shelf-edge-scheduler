@@ -28,8 +28,5 @@ logs/
 .coverage
 htmlcov/
 
-# Docker
-.dockerignore
-
 # ruff
 .ruff_cache/
