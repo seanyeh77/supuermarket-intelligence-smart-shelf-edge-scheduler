@@ -141,11 +141,13 @@ def run_server() -> None:
 # Entry point
 # ---------------------------------------------------------------------------
 
-if __name__ == "__main__":
-    import sys
+def main(mode: str = "demo") -> None:
+    """Main entry point.
 
-    mode = sys.argv[1] if len(sys.argv) > 1 else "demo"
-
+    Args:
+        mode: ``"demo"`` runs the offline examples;
+              ``"server"`` starts the FastAPI server.
+    """
     if mode == "server":
         run_server()
     else:
@@ -153,3 +155,9 @@ if __name__ == "__main__":
         demo_state_machine()
         demo_engagement_with_ai()
         print("\n✅ All examples completed.")
+
+
+if __name__ == "__main__":
+    import sys
+
+    main(mode=sys.argv[1] if len(sys.argv) > 1 else "demo")
