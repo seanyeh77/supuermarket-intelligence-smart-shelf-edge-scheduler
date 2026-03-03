@@ -8,7 +8,6 @@ Demonstrates how to:
 4. Start the FastAPI server
 """
 
-import asyncio
 import logging
 import time
 
@@ -28,6 +27,7 @@ logger = logging.getLogger(__name__)
 # ---------------------------------------------------------------------------
 # Example 1: State Machine simulation
 # ---------------------------------------------------------------------------
+
 
 def demo_state_machine() -> None:
     """Simulate a series of sensor readings and observe state machine transitions."""
@@ -66,8 +66,11 @@ def demo_state_machine() -> None:
         event: StateTransitionEvent | None = sm.process_reading(reading)
         new_state: ShelfState = sm.current_state
 
-        print(f"  [{i+1}] {description}")
-        print(f"       distance={distance_mm:.1f}mm  state={old_state.value} -> {new_state.value}  event={event}")
+        print(f"  [{i + 1}] {description}")
+        print(
+            f"       distance={distance_mm:.1f}mm  state={old_state.value} -> {new_state.value}"
+            f"  event={event}"
+        )
 
         # Log every reading to CSV
         csv_logger.log_state_transition(
@@ -84,6 +87,7 @@ def demo_state_machine() -> None:
 # ---------------------------------------------------------------------------
 # Example 2: ENGAGEMENT event with AI analysis result
 # ---------------------------------------------------------------------------
+
 
 def demo_engagement_with_ai() -> None:
     """Demonstrate recording an A->B ENGAGEMENT event with an AI analysis payload."""
@@ -112,13 +116,16 @@ def demo_engagement_with_ai() -> None:
         ai_result=ai_result,
     )
 
-    print(f"  ENGAGEMENT event (with AI result) recorded.")
-    print(f"  engagement_score={ai_result['engagement_score']}, confidence={ai_result['confidence']}")
+    print("  ENGAGEMENT event (with AI result) recorded.")
+    print(
+        f"  engagement_score={ai_result['engagement_score']}, confidence={ai_result['confidence']}"
+    )
 
 
 # ---------------------------------------------------------------------------
 # Example 3: Start the FastAPI server
 # ---------------------------------------------------------------------------
+
 
 def run_server() -> None:
     """Start the full FastAPI server with sensor polling and the scheduler."""
@@ -140,6 +147,7 @@ def run_server() -> None:
 # ---------------------------------------------------------------------------
 # Entry point
 # ---------------------------------------------------------------------------
+
 
 def main(mode: str = "demo") -> None:
     """Main entry point.
